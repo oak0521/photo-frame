@@ -1,6 +1,6 @@
 /* 전자 액자 — Google Drive 폴더의 사진·동영상을 전체 화면 슬라이드쇼로 보여 줍니다.
- * - 폴더를 주기적으로 확인해 새 파일을 미리 내려받아 두고(재생이 끊기지 않게), 새로 올라온 파일을 먼저 보여 줍니다.
- * - 사진은 화면 크기에 맞게 줄여서 아이패드에 저장합니다(메모리·저장 공간 절약).
+ * - 폴더를 30초마다 확인하고, 새로 올라온 파일을 먼저 보여 줍니다.
+ * - 사진·동영상은 구글 주소에서 바로 불러옵니다(다음 사진을 미리 불러 둔 뒤 바꿔서 끊김이 없게).
  * - 화면 꺼짐 방지(Screen Wake Lock)를 요청합니다.
  */
 (() => {
@@ -12,7 +12,6 @@
   const CACHE_NAME = 'frame-media-v1';
   const DEFAULTS = { folder: '', apiKey: '', interval: 60, shuffle: true, fade: true, sound: false };
   const SYNC_EVERY_MS = 30 * 1000;          // 폴더 확인 주기
-  const VIDEO_CACHE_MAX = 150 * 1024 * 1024; // 이보다 큰 동영상은 저장하지 않고 바로 재생(스트리밍)
   const FADE_MS = 1500;
   const params = new URLSearchParams(location.search);
   const DEMO = params.has('demo');           // 개발용 시험 모드 (demo/list.json 사용)
@@ -123,65 +122,24 @@
     return Math.min(2560, Math.max(1280, Math.round(Math.max(w, h))));
   }
 
-  function canvasToBlob(canvas, type, q) {
-    return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('사진 변환 실패'))), type, q));
-  }
-
-  async function shrinkImage(blob) {
-    const url = URL.createObjectURL(blob);
-    try {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = url;
-      await img.decode();
-      const w = img.naturalWidth, h = img.naturalHeight;
-      const s = Math.min(1, maxEdge() / Math.max(w, h));
-      const c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(w * s));
-      c.height = Math.max(1, Math.round(h * s));
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      const full = await canvasToBlob(c, 'image/jpeg', 0.9);
-      const t = document.createElement('canvas');
-      const ts = 64 / Math.max(c.width, c.height);
-      t.width = Math.max(1, Math.round(c.width * ts));
-      t.height = Math.max(1, Math.round(c.height * ts));
-      t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
-      const thumb = await canvasToBlob(t, 'image/jpeg', 0.7);
-      c.width = c.height = 0; t.width = t.height = 0; // 메모리 바로 돌려주기
-      return { full, thumb };
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-  }
-
-  async function roomFor(bytes) {
-    try {
-      const e = await navigator.storage.estimate();
-      if (!e.quota) return true;
-      return e.quota - e.usage > bytes * 1.3 + 50 * 1024 * 1024;
-    } catch { return true; }
-  }
-
+  // 구글은 다른 사이트(이 액자)에서 파일을 직접 내려받는 것을 막아서(“Load failed”),
+  // 파일을 저장해 두지 않고 화면에 띄울 때 구글 주소에서 바로 불러옵니다.
   async function download(f) {
-    const kind = kindOf(f);
-    const it = { id: f.id, name: f.name, kind, ver: versionOf(f), size: Number(f.size) || 0, created: f.createdTime || f.modifiedTime || '' };
-    const c = await openCache();
-    if (kind === 'video' && (it.size > VIDEO_CACHE_MAX || !(await roomFor(it.size)))) {
-      it.status = 'stream'; // 너무 큰 동영상은 저장하지 않고 재생할 때 바로 받아요
-      return it;
-    }
-    const r = await fetch(mediaUrl(f));
-    if (!r.ok) throw new Error(await explainError(r));
-    const blob = await r.blob();
-    if (kind === 'image') {
-      const { full, thumb } = await shrinkImage(blob);
-      await c.put(cacheKey('media', it), new Response(full, { headers: { 'content-type': 'image/jpeg' } }));
-      await c.put(cacheKey('thumb', it), new Response(thumb, { headers: { 'content-type': 'image/jpeg' } }));
-    } else {
-      await c.put(cacheKey('media', it), new Response(blob, { headers: { 'content-type': blob.type || f.mimeType } }));
-    }
-    it.status = 'ready';
-    return it;
+    return {
+      id: f.id, name: f.name, kind: kindOf(f), ver: versionOf(f), size: Number(f.size) || 0,
+      created: f.createdTime || f.modifiedTime || '', url: f.url || '', status: 'remote',
+    };
+  }
+
+  // 사진 주소: 구글이 화면 크기로 줄여 주는 주소를 먼저 쓰고, 안 되면 원본 주소
+  function imageSources(it) {
+    if (DEMO) return [it.url];
+    const id = encodeURIComponent(it.id);
+    return [`https://lh3.googleusercontent.com/d/${id}=s${maxEdge()}`, mediaUrl(it)];
+  }
+  function blurSource(it) {
+    if (DEMO) return it.url;
+    return `https://lh3.googleusercontent.com/d/${encodeURIComponent(it.id)}=s64`;
   }
 
   async function pump() {
@@ -265,7 +223,7 @@
   function playable(it) {
     if (!it) return false;
     if (it.status === 'ready') return true;
-    if (it.status === 'stream') return navigator.onLine !== false;
+    if (it.status === 'stream' || it.status === 'remote') return navigator.onLine !== false;
     return false;
   }
 
@@ -317,7 +275,25 @@
     const slide = document.createElement('div');
     slide.className = 'slide';
     slide.urls = [];
-    if (it.kind === 'image') {
+    if (it.kind === 'image' && it.status !== 'ready') {
+      const bg = new Image();
+      bg.className = 'bg';
+      bg.alt = '';
+      bg.onerror = () => bg.remove();
+      bg.src = blurSource(it);
+      slide.appendChild(bg);
+      let img = null;
+      let lastErr = null;
+      for (const src of imageSources(it)) {
+        const cand = new Image();
+        cand.className = 'fg';
+        cand.alt = '';
+        cand.src = src;
+        try { await cand.decode(); img = cand; break; } catch (e) { lastErr = e; }
+      }
+      if (!img) throw lastErr || new Error('사진을 불러오지 못했어요');
+      slide.appendChild(img);
+    } else if (it.kind === 'image') {
       const url = await blobUrlFor('media', it);
       if (!url) throw new Error('저장된 사진이 없어요');
       slide.urls.push(url);
@@ -386,6 +362,7 @@
     } catch (e) {
       if (my !== seq) return;
       console.warn('건너뜀:', it.name, e);
+      setError(`“${it.name}” 보여 주기 실패: ${(e && e.message) || e}`);
       if (slide) destroySlide(slide);
       stage.querySelectorAll('.slide:not(.on)').forEach(destroySlide);
       timer = setTimeout(showNext, 800);
