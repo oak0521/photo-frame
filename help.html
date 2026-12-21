@@ -6,50 +6,54 @@
 <meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="icons/icon-192.png">
 <title>전자 액자 사용 설명서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;700&display=swap">
 <style>
-  :root { --bg:#0b0c0f; --card:#16181d; --card-2:#1e2027; --line:#2a2d36; --text:#f3f4f6; --muted:#a3a7b1; --accent:#f2b544; --accent-ink:#1b1404; }
+  :root { --paper:#f3efe7; --paper-3:#fbf9f4; --ink:#1f1c18; --ink-2:#5e584f; --ink-3:#8f877b; --rule:#d5cdbf; --accent:#9b3d25;
+    --serif:"Noto Serif KR","AppleMyungjo",serif; --latin:"Instrument Serif",Georgia,serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; padding: calc(32px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom)); }
-  main { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-  header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
-  header img { border-radius: 14px; }
-  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
-  header p { color: var(--muted); font-size: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  h2 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; letter-spacing: -0.01em; }
-  .num { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 800; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.8; -webkit-font-smoothing: antialiased; padding: calc(28px + env(safe-area-inset-top)) 28px calc(60px + env(safe-area-inset-bottom)); }
+  main { max-width: 680px; margin: 0 auto; }
+  .masthead { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-bottom: 1px solid var(--ink); font-family: var(--latin); font-size: 17px; color: var(--ink-2); }
+  header { padding: 40px 0 34px; }
+  h1 { font-family: var(--serif); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+  header p { color: var(--ink-2); font-size: 17px; margin-top: 12px; }
+  .hero { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 24px 0; font-family: var(--serif); font-size: 19px; line-height: 1.8; }
+  .ready { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-family: -apple-system, sans-serif; font-size: 14px; color: var(--ink-2); }
+  .ready span::before { content: "— "; color: var(--accent); }
+  section, details { padding: 30px 0 24px; border-bottom: 1px solid var(--rule); }
+  h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--serif); font-size: 23px; font-weight: 500; margin-bottom: 12px; }
+  .num { font-family: var(--latin); font-style: italic; font-weight: 400; font-size: 26px; color: var(--accent); }
   ol, ul { padding-left: 22px; font-size: 16px; }
-  li { margin: 6px 0; }
-  b { font-weight: 650; }
-  .k { background: var(--card-2); padding: 1px 7px; border-radius: 6px; font-size: 15px; word-break: break-all; }
-  .muted { color: var(--muted); font-size: 15px; margin-top: 10px; }
-  .hero { background: #1b1912; border-color: rgba(242,181,68,0.45); }
-  .hero p { font-size: 16px; }
-  .ready { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .ready span { background: var(--card-2); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; }
-  a { color: var(--accent); text-decoration: none; }
-  .btn { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 18px; margin-top: 8px; }
-  details summary { cursor: pointer; font-weight: 700; font-size: 18px; min-height: 44px; display: flex; align-items: center; }
+  li { margin: 4px 0; }
+  b { font-weight: 600; }
+  .k { background: var(--paper-3); border: 1px solid var(--rule); padding: 0 6px; font-size: 15px; word-break: break-all; }
+  .muted { color: var(--ink-2); font-size: 15px; margin-top: 10px; }
+  a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 60px; margin-top: 36px; background: var(--ink); color: var(--paper); text-decoration: none; font-family: var(--serif); font-size: 19px; }
+  details summary { list-style: none; cursor: pointer; font-family: var(--serif); font-size: 21px; min-height: 44px; display: flex; align-items: center; gap: 12px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "+"; font-family: -apple-system, sans-serif; width: 14px; }
+  details[open] summary::before { content: "–"; }
   details[open] summary { margin-bottom: 8px; }
 </style>
 </head>
 <body>
 <main>
+  <div class="masthead"><span>Family Photo Frame</span><span>Guide</span></div>
   <header>
-    <img src="icons/icon-180.png" alt="" width="56" height="56">
-    <div>
-      <h1>전자 액자 사용 설명서</h1>
-      <p>안 쓰는 아이패드를 가족 사진 액자로 바꿔요.</p>
-    </div>
+    <h1>사용 설명서</h1>
+    <p>안 쓰는 아이패드를 가족 사진 액자로 바꿔요.</p>
   </header>
 
-  <div class="card hero">
+  <div class="hero">
     <p>휴대폰으로 구글 드라이브 폴더에 사진을 올리면, 1~2분 안에 아이패드 액자에 나타나요. 사진과 동영상을 화면 가득 계속 돌려 보여 줘요.</p>
     <div class="ready"><span>앱 설치 없음</span><span>무료</span><span>가족과 함께 올리기</span></div>
   </div>
 
-  <section class="card">
-    <h2><span class="num">1</span>사진 폴더 만들기</h2>
+  <section>
+    <h2><span class="num">01</span>사진 폴더 만들기</h2>
     <ol>
       <li>구글 드라이브(앱 또는 <a href="https://drive.google.com" target="_blank" rel="noopener">drive.google.com</a>)에서 <b>새 폴더</b>를 만들어요. 이름 예: <span class="k">전자액자</span></li>
       <li>폴더의 <b>공유</b> → <b>일반 액세스</b>를 <b>링크가 있는 모든 사용자</b>(뷰어)로 바꿔요.</li>
@@ -58,8 +62,8 @@
     <p class="muted">가족 이메일을 <b>편집자</b>로 초대하면 함께 사진을 올릴 수 있어요. 링크를 아는 사람만 볼 수 있으니 링크는 다른 곳에 올리지 마세요.</p>
   </section>
 
-  <section class="card">
-    <h2><span class="num">2</span>아이패드에 설치하기</h2>
+  <section>
+    <h2><span class="num">02</span>아이패드에 설치하기</h2>
     <ol>
       <li>아이패드 <b>Safari</b>로 <a href="./">oak0521.github.io/photo-frame</a>을 열어요.</li>
       <li>주소창 옆 <b>공유 버튼</b> → <b>홈 화면에 추가</b> → <b>추가</b></li>
@@ -67,17 +71,17 @@
     </ol>
   </section>
 
-  <section class="card">
-    <h2><span class="num">3</span>폴더 링크 붙여 넣기</h2>
+  <section>
+    <h2><span class="num">03</span>폴더 링크 붙여 넣기</h2>
     <ol>
       <li>설정 화면에서 <b>붙여넣기</b>를 누르거나 링크를 직접 붙여 넣어요.</li>
-      <li><b>✓ 폴더 연결됨</b>이 보이면 <b>액자 시작하기</b>를 눌러요.</li>
+      <li><b>폴더에 연결됐어요</b>가 보이면 <b>액자 시작하기</b>를 눌러요.</li>
     </ol>
     <p class="muted">설정 화면에 <b>Google API 키 (필수)</b> 칸이 보이면, 아래 <a href="#mykey">내 API 키 만들기</a>를 먼저 해 주세요.</p>
   </section>
 
-  <section class="card">
-    <h2><span class="num">4</span>화면이 꺼지지 않게 하기</h2>
+  <section>
+    <h2><span class="num">04</span>화면이 꺼지지 않게 하기</h2>
     <ol>
       <li>아이패드 <b>설정 → 디스플레이 및 밝기 → 자동 잠금 → 안 함</b></li>
       <li>충전기를 꽂아 두세요.</li>
@@ -85,7 +89,7 @@
     </ol>
   </section>
 
-  <section class="card">
+  <section>
     <h2>쓰는 법</h2>
     <ul>
       <li>화면을 한 번 누르면 <b>일시정지 · 다음 · 설정</b> 버튼이 나와요.</li>
@@ -97,7 +101,7 @@
     <p class="muted">iPadOS 16 이상 아이패드를 권장해요.</p>
   </section>
 
-  <section class="card">
+  <section>
     <h2>누가 만져도 액자만 보이게 (선택)</h2>
     <ol>
       <li><b>설정 → 손쉬운 사용 → 사용법 유도</b>를 켜고 암호를 정해요.</li>
@@ -106,7 +110,7 @@
     </ol>
   </section>
 
-  <details class="card" id="mykey">
+  <details id="mykey">
     <summary>내 API 키 만들기 (필요할 때만)</summary>
     <ol>
       <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">구글 클라우드 새 프로젝트</a>를 만들어요. 결제 정보는 필요 없어요.</li>

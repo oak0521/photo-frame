@@ -8,7 +8,7 @@
   'use strict';
 
   // ---------- 기본값 ----------
-  const APP_VERSION = '6';
+  const APP_VERSION = '7';
   // 공용 API 키: 비어 있으면 각자 자기 키를 넣어야 해요. (이 사이트 주소와 Drive API로만 쓸 수 있게 제한된 키)
   const PUBLIC_KEY = '';
   const CFG_KEY = 'frame.config.v1';
@@ -496,7 +496,7 @@
       if (!info.isFolder) { folderStatus('이 링크는 폴더가 아니라 파일이에요. 폴더의 링크를 넣어 주세요.', 'err'); return false; }
       const n = countKinds(await listFiles(c));
       if (my !== checkSeq) return null;
-      folderStatus(`✓ ‘${info.name}’ 폴더 연결됨 · 사진 ${n.photos}장 · 동영상 ${n.videos}개` + (n.photos + n.videos === 0 ? '\n아직 비어 있어도 괜찮아요. 올리면 바로 나타나요.' : ''), 'ok');
+      folderStatus(`‘${info.name}’ 폴더에 연결됐어요 · 사진 ${n.photos}장 · 동영상 ${n.videos}개` + (n.photos + n.videos === 0 ? '\n아직 비어 있어도 괜찮아요. 올리면 바로 나타나요.' : ''), 'ok');
       return info;
     } catch (e) {
       if (my !== checkSeq) return null;
