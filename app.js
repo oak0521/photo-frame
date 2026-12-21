@@ -13,6 +13,7 @@
   const DEFAULTS = { folder: '', apiKey: '', interval: 60, shuffle: true, fade: true, sound: false };
   const SYNC_EVERY_MS = 30 * 1000;          // 폴더 확인 주기
   const FADE_MS = 1500;
+  const APP_VERSION = '4';
   const params = new URLSearchParams(location.search);
   const DEMO = params.has('demo');           // 개발용 시험 모드 (demo/list.json 사용)
 
@@ -423,6 +424,7 @@
   const fullSupported = () => !!(root.requestFullscreen || root.webkitRequestFullscreen);
   const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   function enterFull() {
+    if (!fullSupported()) { setError('이 아이패드 화면에서는 전체 화면 기능을 쓸 수 없어요. 시간·배터리 줄은 숨길 수 없어요.'); return; }
     try {
       const p = root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen();
       if (p && p.catch) p.catch(() => { setError('이 화면에서는 전체 화면을 켤 수 없어요. (홈 화면 앱에서 막혀 있을 수 있어요)'); });
@@ -433,7 +435,6 @@
   }
   function updateFullButton() {
     const b = $('btnFull');
-    b.hidden = !fullSupported();
     b.textContent = isFull() ? '전체 화면 끄기' : '전체 화면 ⤢';
   }
 
@@ -458,6 +459,7 @@
       checking: '화면 꺼짐 방지: 확인 중',
     }[awakeState];
     $('statusAwake').textContent = awakeText;
+    $('statusVersion').textContent = `앱 버전 ${APP_VERSION} · 전체 화면 기능 ${fullSupported() ? '있음' : '없음'}`;
     $('statusError').hidden = !lastError;
     $('statusError').textContent = lastError;
   }

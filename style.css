@@ -86,6 +86,7 @@ html, body {
   width: 100%;
 }
 .panel .error, .error { color: #ff9b8f; }
+.small-note { font-size: 13px; color: #888; }
 
 .buttons {
   display: flex;

@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 <title>전자 액자</title>
 </head>
 <body>
@@ -27,6 +27,7 @@
       <p id="statusSync">아직 확인하지 않았어요</p>
       <p id="statusAwake">화면 꺼짐 방지: 확인 중</p>
       <p id="statusError" class="error" hidden></p>
+      <p id="statusVersion" class="small-note"></p>
       <div class="buttons">
         <button id="btnFull" type="button">전체 화면 ⤢</button>
         <button id="btnNext" type="button">다음 사진 ▶</button>
@@ -75,6 +76,6 @@
     </form>
   </section>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
