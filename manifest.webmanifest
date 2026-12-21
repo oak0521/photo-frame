@@ -1,6 +1,6 @@
 {
-  "name": "전자 액자",
-  "short_name": "전자 액자",
+  "name": "모두의 전자액자",
+  "short_name": "전자액자",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

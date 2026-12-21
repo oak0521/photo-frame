@@ -3,127 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0f">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icons/icon-192.png">
-<title>전자 액자 사용 설명서</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>사용 설명서 — 모두의 전자액자</title>
 <style>
-  :root { --paper:#f3efe7; --paper-3:#fbf9f4; --ink:#1f1c18; --ink-2:#5e584f; --ink-3:#8f877b; --rule:#d5cdbf; --accent:#9b3d25;
-    --serif:"Noto Serif KR","AppleMyungjo",serif; --latin:"Instrument Serif",Georgia,serif; }
+  :root { --soft:#f4f5f7; --ink:#0e0e10; --ink-2:#4b4d55; --ink-3:#8b8e97; --line:#e3e4e8; --point:#2448ff; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.8; -webkit-font-smoothing: antialiased; padding: calc(28px + env(safe-area-inset-top)) 28px calc(60px + env(safe-area-inset-bottom)); }
+  body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; background: #fff; color: var(--ink); line-height: 1.75; -webkit-font-smoothing: antialiased; word-break: keep-all; padding: calc(40px + env(safe-area-inset-top)) 28px calc(60px + env(safe-area-inset-bottom)); }
   main { max-width: 680px; margin: 0 auto; }
-  .masthead { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-bottom: 1px solid var(--ink); font-family: var(--latin); font-size: 17px; color: var(--ink-2); }
-  header { padding: 40px 0 34px; }
-  h1 { font-family: var(--serif); font-size: 42px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
-  header p { color: var(--ink-2); font-size: 17px; margin-top: 12px; }
-  .hero { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 24px 0; font-family: var(--serif); font-size: 19px; line-height: 1.8; }
-  .ready { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-family: -apple-system, sans-serif; font-size: 14px; color: var(--ink-2); }
-  .ready span::before { content: "— "; color: var(--accent); }
-  section, details { padding: 30px 0 24px; border-bottom: 1px solid var(--rule); }
-  h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--serif); font-size: 23px; font-weight: 500; margin-bottom: 12px; }
-  .num { font-family: var(--latin); font-style: italic; font-weight: 400; font-size: 26px; color: var(--accent); }
+  .eyebrow { font-size: 15px; font-weight: 700; color: var(--point); }
+  h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.15; margin-top: 8px; }
+  .pt { color: var(--point); }
+  .lead { font-size: 18px; color: var(--ink-2); margin-top: 16px; letter-spacing: -0.01em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 44px; }
+  .facts span { background: var(--soft); border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  section, details { padding: 30px 0 26px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 2px solid var(--ink); }
+  h2 { display: flex; align-items: baseline; gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
+  .num { font-size: 15px; font-weight: 800; color: var(--point); }
   ol, ul { padding-left: 22px; font-size: 16px; }
-  li { margin: 4px 0; }
-  b { font-weight: 600; }
-  .k { background: var(--paper-3); border: 1px solid var(--rule); padding: 0 6px; font-size: 15px; word-break: break-all; }
+  li { margin: 5px 0; }
+  b { font-weight: 650; }
+  .k { background: var(--soft); border-radius: 5px; padding: 1px 6px; font-size: 15px; word-break: break-all; }
   .muted { color: var(--ink-2); font-size: 15px; margin-top: 10px; }
-  a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .btn { display: flex; align-items: center; justify-content: center; min-height: 60px; margin-top: 36px; background: var(--ink); color: var(--paper); text-decoration: none; font-family: var(--serif); font-size: 19px; }
-  details summary { list-style: none; cursor: pointer; font-family: var(--serif); font-size: 21px; min-height: 44px; display: flex; align-items: center; gap: 12px; }
+  a { color: var(--point); text-decoration: none; font-weight: 600; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 60px; margin-top: 40px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; }
+  details { border-bottom: 1px solid var(--line); }
+  details summary { list-style: none; cursor: pointer; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; min-height: 44px; display: flex; align-items: center; justify-content: space-between; }
   details summary::-webkit-details-marker { display: none; }
-  details summary::before { content: "+"; font-family: -apple-system, sans-serif; width: 14px; }
-  details[open] summary::before { content: "–"; }
+  details summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-right: 4px; }
+  details[open] summary::after { transform: rotate(-135deg); }
   details[open] summary { margin-bottom: 8px; }
 </style>
 </head>
 <body>
 <main>
-  <div class="masthead"><span>Family Photo Frame</span><span>Guide</span></div>
-  <header>
-    <h1>사용 설명서</h1>
-    <p>안 쓰는 아이패드를 가족 사진 액자로 바꿔요.</p>
-  </header>
-
-  <div class="hero">
-    <p>휴대폰으로 구글 드라이브 폴더에 사진을 올리면, 1~2분 안에 아이패드 액자에 나타나요. 사진과 동영상을 화면 가득 계속 돌려 보여 줘요.</p>
-    <div class="ready"><span>앱 설치 없음</span><span>무료</span><span>가족과 함께 올리기</span></div>
-  </div>
+  <p class="eyebrow">사용 설명서</p>
+  <h1><span class="pt">모</span>두의 <span class="pt">전</span>자액자</h1>
+  <p class="lead">휴대폰에서 구글 드라이브 폴더에 사진을 올리면, 1분 안에 아이패드 액자에 표시됩니다. 사진과 동영상을 화면 가득 계속 재생합니다.</p>
+  <div class="facts"><span>앱 설치 없음</span><span>무료</span><span>가족과 함께 올리기</span><span>찍은 날짜순 재생</span></div>
 
   <section>
     <h2><span class="num">01</span>사진 폴더 만들기</h2>
     <ol>
-      <li>구글 드라이브(앱 또는 <a href="https://drive.google.com" target="_blank" rel="noopener">drive.google.com</a>)에서 <b>새 폴더</b>를 만들어요. 이름 예: <span class="k">전자액자</span></li>
-      <li>폴더의 <b>공유</b> → <b>일반 액세스</b>를 <b>링크가 있는 모든 사용자</b>(뷰어)로 바꿔요.</li>
-      <li><b>링크 복사</b>를 눌러 두세요.</li>
+      <li>구글 드라이브 앱(또는 <a href="https://drive.google.com" target="_blank" rel="noopener">drive.google.com</a>)에서 <b>새 폴더</b>를 만듭니다. 예: <span class="k">우리 아이</span></li>
+      <li>폴더의 <b>공유</b>에서 <b>일반 액세스</b>를 <b>링크가 있는 모든 사용자</b>(뷰어)로 바꿉니다.</li>
+      <li><b>링크 복사</b>를 눌러 둡니다.</li>
     </ol>
-    <p class="muted">가족 이메일을 <b>편집자</b>로 초대하면 함께 사진을 올릴 수 있어요. 링크를 아는 사람만 볼 수 있으니 링크는 다른 곳에 올리지 마세요.</p>
+    <p class="muted">가족 이메일을 <b>편집자</b>로 초대하면 함께 사진을 올릴 수 있습니다. 링크를 아는 사람은 누구나 볼 수 있으니 공개된 곳에 올리지 마세요.</p>
   </section>
 
   <section>
     <h2><span class="num">02</span>아이패드에 설치하기</h2>
     <ol>
-      <li>아이패드 <b>Safari</b>로 <a href="./">oak0521.github.io/photo-frame</a>을 열어요.</li>
-      <li>주소창 옆 <b>공유 버튼</b> → <b>홈 화면에 추가</b> → <b>추가</b></li>
-      <li>홈 화면에 생긴 <b>전자 액자</b> 아이콘으로 열어요. (Safari에서 넣은 설정은 홈 화면 앱으로 옮겨지지 않아요)</li>
+      <li>아이패드 <b>Safari</b>로 액자 주소를 엽니다. 인스타그램·카카오톡 안에서 열었다면 <b>주소 복사</b> 후 Safari에 붙여 넣으세요.</li>
+      <li>설정 화면의 <b>홈 화면에 추가하는 방법</b> 버튼을 누르고 안내를 따릅니다.</li>
+      <li>홈 화면에 생긴 <b>모두의 전자액자</b> 아이콘으로 엽니다. Safari에서 입력한 설정은 홈 화면 앱으로 옮겨지지 않습니다.</li>
     </ol>
   </section>
 
   <section>
-    <h2><span class="num">03</span>폴더 링크 붙여 넣기</h2>
+    <h2><span class="num">03</span>폴더 연결하기</h2>
     <ol>
-      <li>설정 화면에서 <b>붙여넣기</b>를 누르거나 링크를 직접 붙여 넣어요.</li>
-      <li><b>폴더에 연결됐어요</b>가 보이면 <b>액자 시작하기</b>를 눌러요.</li>
+      <li><b>붙여넣기</b>를 누르거나 복사한 폴더 링크를 직접 붙여 넣습니다.</li>
+      <li><b>연결됨</b>이 표시되면 <b>액자 시작</b>을 누릅니다.</li>
     </ol>
-    <p class="muted">설정 화면에 <b>Google API 키 (필수)</b> 칸이 보이면, 아래 <a href="#mykey">내 API 키 만들기</a>를 먼저 해 주세요.</p>
+    <p class="muted">설정 화면에 <b>Google API 키 (필수)</b> 칸이 보이면 아래 <a href="#mykey">개인 API 키 발급</a>을 먼저 진행해 주세요.</p>
   </section>
 
   <section>
-    <h2><span class="num">04</span>화면이 꺼지지 않게 하기</h2>
+    <h2><span class="num">04</span>화면 꺼짐 방지</h2>
     <ol>
-      <li>아이패드 <b>설정 → 디스플레이 및 밝기 → 자동 잠금 → 안 함</b></li>
-      <li>충전기를 꽂아 두세요.</li>
-      <li>액자를 한 번 누르면 나오는 창에 <b>화면이 꺼지지 않게 유지하는 중</b>이 보이면 앱도 화면을 켜 두고 있는 거예요.</li>
+      <li>아이패드 <b>설정 → 디스플레이 및 밝기 → 자동 잠금 → 안 함</b>으로 바꿉니다.</li>
+      <li>충전기를 연결해 둡니다.</li>
+      <li>액자 화면을 한 번 누르면 나오는 정보에 <b>화면 켜짐 유지 중</b>이 표시되면 정상입니다.</li>
     </ol>
   </section>
 
   <section>
-    <h2>쓰는 법</h2>
+    <h2>재생 순서</h2>
     <ul>
-      <li>화면을 한 번 누르면 <b>일시정지 · 다음 · 설정</b> 버튼이 나와요.</li>
-      <li>새로 올린 사진은 순서와 상관없이 바로 먼저 보여 줘요. 폴더에서 지우면 액자에서도 사라져요.</li>
-      <li>동영상은 끝까지 재생한 뒤 넘어가요. 휴대폰에서 <b>1080p</b>로 찍으면 올리는 시간이 훨씬 짧아요.</li>
-      <li>사진을 구글에서 바로 불러오므로 와이파이에 연결돼 있어야 해요.</li>
-      <li>시간·배터리 줄은 홈 화면 앱에서 숨길 수 없어요.</li>
+      <li><b>무작위</b> — 모든 사진을 한 번씩 섞어서 보여 줍니다.</li>
+      <li><b>찍은 날짜순</b> — 사진에 기록된 촬영 날짜 기준으로 오래된 사진부터 보여 줍니다. 아이의 성장 과정을 차례로 보기 좋습니다. 촬영 날짜가 없는 파일(일부 동영상, 메신저로 받은 사진 등)은 올린 날짜를 기준으로 합니다.</li>
+      <li><b>올린 순서</b> — 드라이브에 올린 순서대로 보여 줍니다.</li>
     </ul>
-    <p class="muted">iPadOS 16 이상 아이패드를 권장해요.</p>
+    <p class="muted">어떤 순서든 새로 올린 사진은 바로 먼저 보여 줍니다.</p>
   </section>
 
   <section>
-    <h2>누가 만져도 액자만 보이게 (선택)</h2>
+    <h2>사용 팁</h2>
+    <ul>
+      <li>화면을 한 번 누르면 <b>일시정지 · 다음 · 설정</b> 버튼과 촬영 날짜가 표시됩니다.</li>
+      <li>폴더에서 지운 사진은 액자에서도 사라집니다.</li>
+      <li>동영상은 끝까지 재생한 뒤 다음으로 넘어갑니다. 휴대폰 카메라를 <b>1080p</b>로 설정하면 업로드 시간이 크게 줄어듭니다.</li>
+      <li>사진은 구글 드라이브에서 바로 불러오므로 Wi-Fi 연결이 필요합니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>아이가 만져도 액자만 보이게 (선택)</h2>
     <ol>
-      <li><b>설정 → 손쉬운 사용 → 사용법 유도</b>를 켜고 암호를 정해요.</li>
-      <li>액자를 연 상태에서 <b>홈 버튼(또는 위쪽 버튼)을 세 번</b> 누르고 <b>시작</b></li>
-      <li>끝낼 때는 다시 세 번 누르고 암호를 넣어요.</li>
+      <li><b>설정 → 손쉬운 사용 → 사용법 유도</b>를 켜고 암호를 정합니다.</li>
+      <li>액자를 연 상태에서 <b>홈 버튼(또는 위쪽 버튼)을 세 번</b> 누르고 <b>시작</b>을 누릅니다.</li>
+      <li>끝낼 때는 다시 세 번 누르고 암호를 입력합니다.</li>
     </ol>
   </section>
 
   <details id="mykey">
-    <summary>내 API 키 만들기 (필요할 때만)</summary>
+    <summary>개인 API 키 발급 (필요한 경우에만)</summary>
     <ol>
-      <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">구글 클라우드 새 프로젝트</a>를 만들어요. 결제 정보는 필요 없어요.</li>
-      <li><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a>에서 <b>사용</b>을 눌러요.</li>
+      <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">구글 클라우드 새 프로젝트</a>를 만듭니다. 결제 정보는 필요 없습니다.</li>
+      <li><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a>에서 <b>사용</b>을 누릅니다.</li>
       <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">사용자 인증 정보</a> → <b>사용자 인증 정보 만들기 → API 키</b></li>
-      <li><b>API 제한사항</b>: 키 제한 → <b>Google Drive API</b>만 선택</li>
-      <li><b>애플리케이션 제한사항</b>: 웹사이트 → <span class="k">https://oak0521.github.io/*</span></li>
-      <li>만들어진 키(<span class="k">AIza…</span>)를 액자 설정의 <b>고급 설정</b>에 붙여 넣어요.</li>
+      <li><b>API 제한사항</b>: 키 제한 → <b>Google Drive API</b>만 선택합니다.</li>
+      <li><b>애플리케이션 제한사항</b>: 웹사이트 → <span class="k" id="siteRule">이 사이트 주소/*</span> 를 추가합니다.</li>
+      <li>발급된 키(<span class="k">AIza…</span>)를 액자 설정의 <b>고급 설정</b>에 붙여 넣습니다.</li>
     </ol>
   </details>
 
   <a class="btn" href="./">액자로 돌아가기</a>
 </main>
-<script>if (location.hash === '#mykey') document.getElementById('mykey').open = true;</script>
+<script>
+  document.getElementById('siteRule').textContent = location.origin + '/*';
+  if (location.hash === '#mykey') document.getElementById('mykey').open = true;
+</script>
 </body>
 </html>
