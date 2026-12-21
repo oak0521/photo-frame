@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <title>모두의 전자액자</title>
 </head>
 <body>
@@ -29,6 +29,8 @@
   </div>
 
   <div id="pausedBadge" class="paused-badge" hidden>일시정지</div>
+  <div id="holdHint" class="hold-hint" hidden><span>계속 누르면 메뉴가 열립니다</span><i></i></div>
+  <div id="toast" class="toast" hidden></div>
 
   <!-- 화면을 누르면 나오는 상태 창 -->
   <div id="overlay" class="hud" hidden>
@@ -76,9 +78,10 @@
 
       <!-- 인스타그램·카카오톡 같은 앱 안에서 열었을 때 -->
       <aside id="inAppNote" class="note warn" hidden>
-        <h2>Safari에서 열어 주세요</h2>
-        <p>지금 화면은 앱 안의 브라우저라 홈 화면에 추가할 수 없습니다. 주소를 복사한 뒤 Safari 주소창에 붙여 넣어 주세요.</p>
+        <h2 id="inAppTitle">Safari에서 열어 주세요</h2>
+        <p id="inAppBody">지금 화면은 앱 안의 브라우저라 홈 화면에 추가할 수 없습니다. 아래 버튼으로 열거나, 주소를 복사해 브라우저 주소창에 붙여 넣어 주세요.</p>
         <div class="note-actions">
+          <a id="btnOpenBrowser" class="primary small btn-link" href="#">Safari로 열기</a>
           <button id="btnCopyLink" type="button" class="secondary">주소 복사</button>
           <span id="copyStatus" class="copy-status" role="status"></span>
         </div>
@@ -86,9 +89,10 @@
 
       <aside id="installCard" class="note" hidden>
         <h2>홈 화면에 추가하면 전체 화면으로 재생됩니다</h2>
-        <p>Safari에서 입력한 설정은 홈 화면 앱으로 옮겨지지 않습니다. 먼저 추가한 뒤, 홈 화면 아이콘으로 열어 설정해 주세요.</p>
+        <p id="installBody">주소창 없이 화면 가득 사진을 보여 줍니다.</p>
         <div class="note-actions">
           <button id="btnInstallGuide" type="button" class="primary small">홈 화면에 추가하는 방법</button>
+          <span id="installStatus" class="copy-status" role="status"></span>
         </div>
       </aside>
 
@@ -128,8 +132,8 @@
             <span class="opt-label" id="lblOrder">재생 순서</span>
             <div class="seg" role="radiogroup" aria-labelledby="lblOrder">
               <label><input type="radio" name="order" value="shuffle"><span>무작위</span></label>
-              <label><input type="radio" name="order" value="taken"><span>찍은 날짜순</span></label>
               <label><input type="radio" name="order" value="uploaded"><span>올린 순서</span></label>
+              <label><input type="radio" name="order" value="taken"><span>촬영 시간순</span></label>
             </div>
             <p class="opt-hint" id="orderHint"></p>
           </div>
@@ -146,6 +150,14 @@
               <label><input type="radio" name="sound" value="0"><span>끔</span></label>
               <label><input type="radio" name="sound" value="1"><span>켬</span></label>
             </div>
+          </div>
+          <div class="opt">
+            <span class="opt-label" id="lblLock">아이 잠금</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lblLock">
+              <label><input type="radio" name="lock" value="0"><span>끔</span></label>
+              <label><input type="radio" name="lock" value="1"><span>켬</span></label>
+            </div>
+            <p class="opt-hint">켜면 화면을 눌러도 메뉴가 열리지 않아, 아이가 실수로 사진을 넘기거나 설정을 바꿀 수 없습니다. 메뉴는 화면을 <b>3초 동안 길게</b> 누르면 열립니다.</p>
           </div>
         </section>
 
@@ -171,29 +183,12 @@
     </div>
     <div class="guide-sheet">
       <h2 id="guideTitle">홈 화면에 추가하기</h2>
-      <ol class="guide-steps">
-        <li>
-          <span class="g-no">1</span>
-          <div><p>화면 <b id="guideWhere">오른쪽 위</b>의 <b>공유</b> 버튼을 누릅니다.</p>
-            <span class="share-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>이렇게 생긴 버튼</span>
-          </div>
-        </li>
-        <li>
-          <span class="g-no">2</span>
-          <div><p>목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.</p>
-            <span class="menu-row" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>홈 화면에 추가</span>
-          </div>
-        </li>
-        <li>
-          <span class="g-no">3</span>
-          <div><p>오른쪽 위 <b>추가</b>를 누른 뒤, 홈 화면에 생긴 <b>모두의 전자액자</b> 아이콘으로 엽니다.</p></div>
-        </li>
-      </ol>
-      <p class="muted">메뉴에 ‘홈 화면에 추가’가 없다면 Safari에서 연 화면인지 확인해 주세요.</p>
+      <ol class="guide-steps" id="guideSteps"></ol>
+      <p class="muted" id="guideFoot"></p>
       <button id="btnGuideClose" type="button" class="primary">확인</button>
     </div>
   </div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

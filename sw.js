@@ -1,6 +1,6 @@
 // 앱 화면 파일을 저장해 두어, 인터넷이 잠깐 끊겨도 앱이 열리게 합니다.
 // (사진·동영상은 app.js가 따로 저장합니다)
-const SHELL = 'frame-shell-v5';
+const SHELL = 'frame-shell-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'help.html', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

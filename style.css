@@ -270,3 +270,34 @@ details[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
   .setup { padding-left: 22px; padding-right: 22px; }
   .setup-head h1 { font-size: 40px; }
 }
+
+/* 링크를 버튼처럼 */
+a.btn-link { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; color: #fff; text-decoration: none; }
+a.primary.small { min-height: 48px; padding: 0 20px; font-size: 16px; font-weight: 700; background: var(--point); border-radius: 12px; }
+
+/* 안내 화살표 위치: 기기마다 */
+.guide-arrow.edge { right: 14px; }
+.guide-arrow.bottom-right { top: auto; bottom: calc(70px + env(safe-area-inset-bottom)); right: 18px; transform: rotate(180deg); animation: none; }
+.guide-arrow.bottom-right span { transform: rotate(180deg); }
+.guide-steps kbd { font: inherit; font-weight: 700; display: inline-block; min-width: 26px; text-align: center; padding: 0 6px; border-radius: 6px; background: var(--soft); }
+
+/* 아이 잠금: 길게 누르기 */
+.hold-hint {
+  position: fixed; left: 50%; bottom: calc(40px + env(safe-area-inset-bottom)); z-index: 15;
+  transform: translateX(-50%);
+  width: 280px; padding: 14px 18px 12px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.72); color: #fff;
+  font-size: 15px; font-weight: 600; text-align: center;
+  pointer-events: none;
+}
+.hold-hint i { display: block; height: 4px; margin-top: 10px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.hold-hint i::after { content: ""; display: block; height: 100%; width: 0; background: #fff; }
+.hold-hint.run i::after { width: 100%; transition: width var(--hold, 2.4s) linear; }
+.toast {
+  position: fixed; left: 50%; top: calc(24px + env(safe-area-inset-top)); z-index: 15;
+  transform: translateX(-50%);
+  padding: 10px 16px; border-radius: 10px;
+  background: rgba(0, 0, 0, 0.72); color: #fff;
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+  pointer-events: none;
+}

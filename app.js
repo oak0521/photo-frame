@@ -8,13 +8,13 @@
   'use strict';
 
   // ---------- 기본값 ----------
-  const APP_VERSION = '8';
+  const APP_VERSION = '9';
   // 공용 API 키: 비어 있으면 각자 자기 키를 넣어야 해요. (이 사이트 주소와 Drive API로만 쓸 수 있게 제한된 키)
   const PUBLIC_KEY = '';
   const CFG_KEY = 'frame.config.v1';
   const INDEX_KEY = 'frame.index.v1';
   const FULL_KEY = 'frame.fullscreen.v1';
-  const DEFAULTS = { folder: '', apiKey: '', interval: 60, order: 'shuffle', fade: true, sound: false };
+  const DEFAULTS = { folder: '', apiKey: '', interval: 60, order: 'shuffle', fade: true, sound: false, lock: false };
   const ORDERS = ['shuffle', 'taken', 'uploaded'];
   const FADE_MS = 1500;
   const params = new URLSearchParams(location.search);
@@ -35,6 +35,7 @@
   if (DEMO) { cfg.folder = cfg.folder || 'demo-folder-0000'; cfg.apiKey = cfg.apiKey || 'demo'; }
   if (DEMO && params.has('interval')) cfg.interval = Number(params.get('interval')) || cfg.interval;
   if (DEMO && ORDERS.includes(params.get('order'))) cfg.order = params.get('order');
+  if (DEMO && params.has('lock')) cfg.lock = params.get('lock') === '1';
 
   function folderId(text) {
     const s = (text || '').trim();
@@ -391,7 +392,11 @@
 
   // ---------- 전체 화면 (Safari에서만) ----------
   const root = document.documentElement;
-  const isHomeApp = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  // 홈 화면 앱으로 열었는지 (아이폰·아이패드는 standalone, 안드로이드는 fullscreen으로 열려요)
+  const isHomeApp = () => window.navigator.standalone === true
+    || matchMedia('(display-mode: standalone)').matches
+    || matchMedia('(display-mode: minimal-ui)').matches
+    || (matchMedia('(display-mode: fullscreen)').matches && !(document.fullscreenElement || document.webkitFullscreenElement));
   const fullSupported = () => !!(root.requestFullscreen || root.webkitRequestFullscreen);
   const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   function enterFull() {
@@ -474,10 +479,10 @@
     updateOrderHint();
     setRadio('fade', cfg.fade ? '1' : '0');
     setRadio('sound', cfg.sound ? '1' : '0');
+    setRadio('lock', cfg.lock ? '1' : '0');
     $('folderStatus').hidden = true;
     $('formError').hidden = true;
-    $('inAppNote').hidden = isHomeApp() || !isInAppBrowser();
-    $('installCard').hidden = isHomeApp() || isInAppBrowser();
+    setupInstallCards();
     $('btnCloseSettings').hidden = !configured();
     $('btnSave').textContent = configured() ? '저장' : '액자 시작';
     if (!navigator.clipboard || !navigator.clipboard.readText) $('btnPaste').hidden = true;
@@ -504,6 +509,7 @@
       order: ORDERS.includes(getRadio('order')) ? getRadio('order') : 'shuffle',
       fade: getRadio('fade') !== '0',
       sound: getRadio('sound') === '1',
+      lock: getRadio('lock') === '1',
     };
   }
 
@@ -576,17 +582,105 @@
 
   const ORDER_HINTS = {
     shuffle: '모든 사진을 한 번씩 섞어서 보여 줍니다.',
-    taken: '사진에 기록된 촬영 날짜 기준으로, 오래된 사진부터 차례로 보여 줍니다. 아이의 성장 과정을 순서대로 볼 수 있습니다. 촬영 날짜가 없는 파일은 올린 날짜를 기준으로 합니다.',
+    taken: '사진에 기록된 촬영 시간을 기준으로, 오래된 사진부터 차례로 보여 줍니다. 아이의 성장 과정을 순서대로 볼 수 있습니다. 촬영 정보가 없는 파일은 올린 시간을 기준으로 합니다.',
     uploaded: '드라이브에 올린 순서대로 보여 줍니다.',
   };
   function updateOrderHint() { $('orderHint').textContent = ORDER_HINTS[getRadio('order')] || ''; }
 
-  // ---------- 홈 화면 추가 안내 ----------
-  const isInAppBrowser = () => /Instagram|FBAN|FBAV|KAKAOTALK|NAVER\(|Line\/|DaumApps|Threads|Twitter/i.test(navigator.userAgent);
-  function openGuide() {
-    const phone = Math.min(screen.width, screen.height) < 600;
-    $('guideArrow').classList.toggle('bottom', phone);
-    $('guideWhere').textContent = phone ? '아래쪽 가운데' : '오른쪽 위';
+  // ---------- 홈 화면 추가 안내 (기기별) ----------
+  const UA = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(UA);
+  const isSamsung = /SamsungBrowser/i.test(UA);
+  const isIOSChrome = isIOS && /CriOS|EdgiOS|FxiOS/.test(UA);
+  const isPhone = () => Math.min(screen.width, screen.height) < 600;
+  const isInAppBrowser = () => /Instagram|FBAN|FBAV|KAKAOTALK|NAVER\(|Line\/|DaumApps|Threads|Twitter|; wv\)/i.test(UA);
+  let installPrompt = null; // 안드로이드·컴퓨터 Chrome은 버튼 하나로 바로 설치할 수 있어요
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if (!$('settings').hidden) setupInstallCards(); });
+  window.addEventListener('appinstalled', () => { installPrompt = null; $('installStatus').textContent = '설치했습니다. 홈 화면의 모두의 전자액자 아이콘으로 열어 주세요.'; });
+
+  const SHARE_ICO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px;color:var(--point)"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  function guideFor() {
+    if (isIOS) {
+      const where = isIOSChrome ? '주소창 오른쪽' : (isPhone() ? '아래쪽 가운데' : '오른쪽 위');
+      return {
+        arrow: isIOSChrome || !isPhone() ? '' : 'bottom',
+        steps: [`화면 <b>${where}</b>의 <b>공유</b> 버튼 ${SHARE_ICO} 을 누릅니다.`,
+          '목록을 아래로 내려 <b>홈 화면에 추가</b>를 누릅니다.',
+          '오른쪽 위 <b>추가</b>를 누른 뒤, 홈 화면에 생긴 <b>모두의 전자액자</b> 아이콘으로 엽니다.'],
+        foot: '홈 화면 앱은 브라우저와 저장 공간이 달라서, 폴더 설정은 아이콘으로 연 뒤에 해 주세요.',
+      };
+    }
+    if (isSamsung) {
+      return {
+        arrow: 'bottom-right',
+        steps: ['화면 <b>아래쪽 오른쪽</b>의 메뉴 <kbd>≡</kbd> 를 누릅니다.',
+          '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다. (‘앱 설치’ 아이콘이 주소창에 보이면 그것을 눌러도 됩니다.)',
+          '<b>추가</b>를 누른 뒤, 홈 화면에 생긴 <b>모두의 전자액자</b> 아이콘으로 엽니다.'],
+        foot: '메뉴 버튼이 위쪽에 있다면 설정에서 주소창 위치를 바꾼 경우입니다. 위쪽 메뉴를 눌러 주세요.',
+      };
+    }
+    if (isAndroid) {
+      return {
+        arrow: 'edge',
+        steps: ['화면 <b>오른쪽 위</b>의 메뉴 <kbd>⋮</kbd> 를 누릅니다.',
+          '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누릅니다.',
+          '<b>설치</b>(또는 추가)를 누른 뒤, 홈 화면에 생긴 <b>모두의 전자액자</b> 아이콘으로 엽니다.'],
+        foot: '삼성 인터넷, 웨일 등 다른 브라우저라면 메뉴에서 ‘홈 화면에 추가’ 또는 ‘현재 페이지 추가’를 찾아 주세요.',
+      };
+    }
+    return {
+      arrow: '',
+      steps: ['<b>Chrome·Edge</b>: 주소창 오른쪽의 <b>설치</b> 아이콘을 누르거나, 메뉴 <kbd>⋮</kbd> → <b>전송, 저장, 공유</b> → <b>페이지를 앱으로 설치</b>를 누릅니다.',
+        '<b>Mac Safari</b>: 메뉴 막대의 <b>파일</b> → <b>Dock에 추가</b>를 누릅니다.',
+        '설치한 <b>모두의 전자액자</b> 앱을 열고, 전체 화면으로 띄워 두세요.'],
+      foot: '설치하지 않고 이 창을 전체 화면으로 띄워 두어도 됩니다.',
+    };
+  }
+  function setupInstallCards() {
+    const home = isHomeApp();
+    const inApp = isInAppBrowser();
+    $('inAppNote').hidden = home || !inApp;
+    $('installCard').hidden = home || inApp;
+    if (inApp) {
+      const url = location.origin + location.pathname;
+      const btn = $('btnOpenBrowser');
+      if (isAndroid) {
+        btn.textContent = 'Chrome으로 열기';
+        btn.href = `intent://${url.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+        $('inAppTitle').textContent = 'Chrome에서 열어 주세요';
+      } else if (isIOS) {
+        btn.textContent = 'Safari로 열기';
+        btn.href = 'x-safari-' + url;
+        $('inAppTitle').textContent = 'Safari에서 열어 주세요';
+      } else {
+        btn.hidden = true;
+        $('inAppTitle').textContent = '기본 브라우저에서 열어 주세요';
+      }
+    }
+    $('installBody').textContent = isIOS
+      ? '주소창 없이 화면 가득 사진을 보여 줍니다. 홈 화면 앱은 브라우저와 저장 공간이 달라서, 추가한 뒤 아이콘으로 열어 설정해 주세요.'
+      : '주소창 없이 화면 가득 사진을 보여 줍니다.';
+    $('btnInstallGuide').textContent = installPrompt ? '앱으로 설치' : (isIOS || isAndroid ? '홈 화면에 추가하는 방법' : '앱으로 설치하는 방법');
+  }
+  async function openGuide() {
+    if (installPrompt) {
+      const p = installPrompt;
+      installPrompt = null;
+      try {
+        await p.prompt();
+        const r = await p.userChoice;
+        $('installStatus').textContent = r && r.outcome === 'accepted' ? '설치했습니다. 홈 화면의 모두의 전자액자 아이콘으로 열어 주세요.' : '';
+        setupInstallCards();
+        return;
+      } catch {}
+    }
+    const g = guideFor();
+    $('guideSteps').innerHTML = g.steps.map((t, i) => `<li><span class="g-no">${i + 1}</span><p>${t}</p></li>`).join('');
+    $('guideFoot').textContent = g.foot;
+    const arrow = $('guideArrow');
+    arrow.className = 'guide-arrow' + (g.arrow ? ' ' + g.arrow : '');
+    arrow.hidden = !(isIOS || isAndroid);
     $('installGuide').hidden = false;
   }
   async function copyLink() {
@@ -601,6 +695,26 @@
     $('copyStatus').textContent = ok ? '복사했습니다. Safari 주소창에 붙여 넣어 주세요.' : '복사하지 못했습니다. 주소를 길게 눌러 복사해 주세요.';
   }
 
+  // ---------- 아이 잠금: 3초 길게 누르면 메뉴 ----------
+  const HOLD_MS = 3000;
+  let holdTimer = 0, holdHintTimer = 0, holdOpened = false, toastTimer = 0;
+  function startHold() {
+    if (!cfg.lock) return;
+    cancelHold();
+    holdHintTimer = setTimeout(() => {
+      const h = $('holdHint');
+      h.style.setProperty('--hold', (HOLD_MS - 600) / 1000 + 's');
+      h.classList.remove('run'); h.hidden = false; void h.offsetWidth; h.classList.add('run');
+    }, 600);
+    holdTimer = setTimeout(() => { cancelHold(); holdOpened = true; showHud(); }, HOLD_MS);
+  }
+  function cancelHold() { clearTimeout(holdTimer); clearTimeout(holdHintTimer); $('holdHint').hidden = true; $('holdHint').classList.remove('run'); }
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2500);
+  }
+
   // ---------- 시작 ----------
   function start() {
     loadIndex();
@@ -608,9 +722,18 @@
 
     stage.addEventListener('click', () => {
       keepAwake();
+      if (cfg.lock) {
+        if (holdOpened) { holdOpened = false; return; }   // 길게 눌러 방금 메뉴를 연 경우
+        if (!$('overlay').hidden) { hideHud(); return; }
+        showToast('아이 잠금 중 · 메뉴는 3초 길게 누르기');
+        return;
+      }
       if (!isHomeApp() && localStorage.getItem(FULL_KEY) === '1' && !isFull()) enterFull();
       if ($('overlay').hidden) showHud(); else hideHud();
     });
+    stage.addEventListener('pointerdown', startHold);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => stage.addEventListener(ev, cancelHold));
+    stage.addEventListener('contextmenu', (e) => e.preventDefault());
     $('overlay').addEventListener('click', (e) => { if (e.target === $('overlay')) hideHud(); else pokeHud(); });
     $('btnPause').addEventListener('click', () => setPaused(!paused));
     $('btnNext').addEventListener('click', () => showNext());
