@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전자 액자 — 처음 설정하는 방법</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; background: #111; color: #eee; line-height: 1.7; margin: 0; padding: calc(24px + env(safe-area-inset-top)) 20px 60px; }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 26px; } h2 { font-size: 20px; margin-top: 32px; border-top: 1px solid #333; padding-top: 20px; }
+  ol { padding-left: 22px; } li { margin: 6px 0; }
+  code, .k { background: #2a2a2a; padding: 1px 6px; border-radius: 5px; }
+  .note { background: #1d2633; padding: 12px 14px; border-radius: 10px; }
+  a { color: #64b5ff; }
+</style>
+</head>
+<body>
+<main>
+<h1>전자 액자 — 처음 설정하는 방법</h1>
+<p class="note">한 번만 하면 돼요. ①~③은 Mac이나 휴대폰에서, ④~⑥은 아이패드에서 해요.</p>
+
+<h2>① Google Drive에 액자용 폴더 만들기</h2>
+<ol>
+  <li><a href="https://drive.google.com" target="_blank" rel="noopener">drive.google.com</a>에서 <b>새로 만들기 → 새 폴더</b>, 이름은 예: <span class="k">전자액자</span></li>
+  <li>폴더를 오른쪽 클릭 → <b>공유 → 공유</b></li>
+  <li>아래쪽 <b>일반 액세스</b>를 <b>‘링크가 있는 모든 사용자’</b>(뷰어)로 바꾸기</li>
+  <li>가족도 사진을 올리게 하려면 위쪽 칸에 가족 이메일을 넣고 <b>편집자</b>로 초대</li>
+  <li><b>링크 복사</b>를 눌러 폴더 주소를 메모해 두기</li>
+</ol>
+<p>※ 링크를 아는 사람만 볼 수 있어요. 링크는 다른 곳에 올리지 마세요.</p>
+
+<h2>② Google API 키 만들기 (무료, 약 10분)</h2>
+<ol>
+  <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com/projectcreate</a>에서 프로젝트 이름(예: <span class="k">photo-frame</span>)을 넣고 <b>만들기</b></li>
+  <li><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API 페이지</a>에서 방금 만든 프로젝트가 선택됐는지 확인하고 <b>사용</b> 누르기</li>
+  <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">사용자 인증 정보</a> → <b>+ 사용자 인증 정보 만들기 → API 키</b></li>
+  <li>만들어진 키(<span class="k">AIza…</span>)를 복사해 두기</li>
+  <li>(권장) 키 이름을 눌러 <b>API 제한사항 → 키 제한 → Google Drive API</b>만 고르고, <b>애플리케이션 제한사항 → 웹사이트</b>에 <span class="k">https://oak0521.github.io/*</span> 추가 → <b>저장</b></li>
+</ol>
+<p>※ 결제 정보는 필요 없어요. 이 키로는 ‘링크 공유된 파일 보기’만 할 수 있어요.</p>
+
+<h2>③ 사진·동영상 올리기</h2>
+<ol>
+  <li>휴대폰에 <b>Google Drive 앱</b>을 설치하고, ①의 폴더를 열어 <b>+ → 업로드</b>로 사진·동영상 선택</li>
+  <li>올리기가 끝나면 30초~1분 안에 액자에 바로 나타나요. 폴더에서 지우면 액자에서도 사라져요.</li>
+</ol>
+<p>※ 동영상은 크기가 커서 올리는 데 오래 걸려요. 휴대폰 카메라 설정에서 동영상을 <b>1080p 30fps</b>로 찍거나 짧게(1분 안쪽) 찍으면 훨씬 빨라요. 150MB가 넘는 동영상은 아이패드에 저장하지 않고 재생할 때마다 받아요.</p>
+
+<h2>④ 아이패드에 설치하기</h2>
+<ol>
+  <li>아이패드 <b>Safari</b>로 <a href="./">https://oak0521.github.io/photo-frame/</a> 열기</li>
+  <li>주소창 옆 <b>공유 버튼(□↑) → 홈 화면에 추가 → 추가</b></li>
+  <li>홈 화면의 <b>전자 액자</b> 아이콘으로 열기 (Safari 말고 꼭 이 아이콘으로)</li>
+  <li>설정 화면에 폴더 링크와 API 키를 붙여 넣고 <b>연결 확인</b> → <b>저장하고 시작</b></li>
+</ol>
+
+<h2>⑤ 화면이 꺼지지 않게 하기</h2>
+<ol>
+  <li>앱이 스스로 화면 꺼짐 방지를 켜요. 화면을 한 번 누르면 나오는 상태 창에 <b>“화면 꺼짐 방지: 켜짐 ✓”</b>가 보이면 성공이에요.</li>
+  <li>더 확실하게: <b>설정 → 디스플레이 및 밝기 → 자동 잠금 → 안 함</b></li>
+  <li>액자는 충전기에 계속 꽂아 두세요.</li>
+</ol>
+
+<h2>⑥ (선택) 액자 앱에서 못 나가게 고정하기 — 사용법 유도</h2>
+<ol>
+  <li><b>설정 → 손쉬운 사용 → 사용법 유도</b> 켜기, 암호 설정</li>
+  <li>같은 화면의 <b>자동 잠금 → 안 함</b></li>
+  <li>전자 액자 앱을 연 뒤 <b>상단(홈) 버튼을 세 번</b> 누르고 <b>시작</b></li>
+  <li>끝낼 때는 다시 버튼을 세 번 누르고 암호 입력 → <b>종료</b></li>
+</ol>
+
+<h2>사용법</h2>
+<ul>
+  <li>화면을 한 번 누르면 상태 창이 나와요: 사진 수, 마지막 확인 시각, 화면 꺼짐 방지 상태, <b>다음 사진</b>, <b>설정</b>.</li>
+  <li>인터넷이 끊겨도 이미 받아 둔 사진으로 계속 보여 줘요.</li>
+</ul>
+<p><a href="./">← 액자로 돌아가기</a></p>
+</main>
+</body>
+</html>

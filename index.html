@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="전자 액자">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>전자 액자</title>
+</head>
+<body>
+  <main id="stage" aria-live="off"></main>
+
+  <div id="message" class="message" hidden>
+    <p id="messageText"></p>
+  </div>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="panel">
+      <p id="statusMedia">사진 0장 · 동영상 0개</p>
+      <p id="statusSync">아직 확인하지 않았어요</p>
+      <p id="statusAwake">화면 꺼짐 방지: 확인 중</p>
+      <p id="statusError" class="error" hidden></p>
+      <div class="buttons">
+        <button id="btnNext" type="button">다음 사진 ▶</button>
+        <button id="btnSettings" type="button">설정 ⚙︎</button>
+        <button id="btnClose" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="settings" class="settings" hidden>
+    <form id="settingsForm" autocomplete="off">
+      <h1>전자 액자 설정</h1>
+
+      <label>Google Drive 폴더 링크
+        <input id="cfgFolder" type="text" inputmode="url" placeholder="https://drive.google.com/drive/folders/..." spellcheck="false" autocapitalize="off">
+      </label>
+      <label>Google API 키
+        <input id="cfgKey" type="text" placeholder="AIza로 시작하는 39글자" spellcheck="false" autocapitalize="off">
+      </label>
+
+      <label>사진 한 장 보여 주는 시간
+        <select id="cfgInterval">
+          <option value="10">10초</option>
+          <option value="30">30초</option>
+          <option value="60">1분</option>
+          <option value="120">2분</option>
+          <option value="300">5분</option>
+          <option value="600">10분</option>
+        </select>
+      </label>
+
+      <label class="check"><input id="cfgShuffle" type="checkbox"> 무작위 순서</label>
+      <label class="check"><input id="cfgFade" type="checkbox"> 부드럽게 바뀌기 (페이드)</label>
+      <label class="check"><input id="cfgSound" type="checkbox"> 동영상 소리 켜기</label>
+
+      <p id="testResult" class="test-result" hidden></p>
+
+      <div class="buttons">
+        <button id="btnTest" type="button">연결 확인</button>
+        <button id="btnSave" type="submit" class="primary">저장하고 시작</button>
+      </div>
+      <p class="help"><a href="help.html">처음 설정하는 방법 보기</a></p>
+      <p class="help small" id="installHint" hidden>
+        Safari에서 열려 있어요. 공유 버튼 → <b>홈 화면에 추가</b>로 설치한 뒤, 홈 화면의 ‘전자 액자’ 아이콘으로 열어 여기 설정을 다시 입력해 주세요. (홈 화면 앱은 Safari와 저장 공간이 따로예요)
+      </p>
+    </form>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
