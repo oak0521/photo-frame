@@ -417,6 +417,26 @@
     updateStatus();
   }
 
+  // ---------- 전체 화면 (시간·배터리 줄 숨기기) ----------
+  const FULL_KEY = 'frame.fullscreen.v1';
+  const root = document.documentElement;
+  const fullSupported = () => !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function enterFull() {
+    try {
+      const p = root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen();
+      if (p && p.catch) p.catch(() => { setError('이 화면에서는 전체 화면을 켤 수 없어요. (홈 화면 앱에서 막혀 있을 수 있어요)'); });
+    } catch { setError('이 화면에서는 전체 화면을 켤 수 없어요.'); }
+  }
+  function exitFull() {
+    try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {}
+  }
+  function updateFullButton() {
+    const b = $('btnFull');
+    b.hidden = !fullSupported();
+    b.textContent = isFull() ? '전체 화면 끄기' : '전체 화면 ⤢';
+  }
+
   // ---------- 상태 창 ----------
   let overlayTimer = 0;
   function setError(msg) { lastError = msg; updateStatus(); }
@@ -532,8 +552,16 @@
 
     stage.addEventListener('click', () => {
       keepAwake();
+      if (localStorage.getItem(FULL_KEY) === '1' && !isFull()) enterFull(); // 전에 전체 화면을 켰으면 다시 켜기
       if ($('overlay').hidden) showOverlay(); else hideOverlay();
     });
+    $('btnFull').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isFull()) { localStorage.setItem(FULL_KEY, '0'); exitFull(); } else { localStorage.setItem(FULL_KEY, '1'); enterFull(); }
+      setTimeout(updateFullButton, 600);
+    });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, updateFullButton));
+    updateFullButton();
     $('btnNext').addEventListener('click', (e) => { e.stopPropagation(); showNext(); showOverlay(); });
     $('btnSettings').addEventListener('click', (e) => { e.stopPropagation(); openSettings(); });
     $('btnClose').addEventListener('click', (e) => { e.stopPropagation(); hideOverlay(); });
