@@ -13,7 +13,7 @@
   const DEFAULTS = { folder: '', apiKey: '', interval: 60, shuffle: true, fade: true, sound: false };
   const SYNC_EVERY_MS = 30 * 1000;          // 폴더 확인 주기
   const FADE_MS = 1500;
-  const APP_VERSION = '4';
+  const APP_VERSION = '5';
   const params = new URLSearchParams(location.search);
   const DEMO = params.has('demo');           // 개발용 시험 모드 (demo/list.json 사용)
 
@@ -421,6 +421,8 @@
   // ---------- 전체 화면 (시간·배터리 줄 숨기기) ----------
   const FULL_KEY = 'frame.fullscreen.v1';
   const root = document.documentElement;
+  // 홈 화면 앱인지 (Safari 전체 화면일 때와 헷갈리지 않게 navigator.standalone 우선)
+  const isHomeApp = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const fullSupported = () => !!(root.requestFullscreen || root.webkitRequestFullscreen);
   const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   function enterFull() {
@@ -435,6 +437,7 @@
   }
   function updateFullButton() {
     const b = $('btnFull');
+    b.hidden = isHomeApp(); // 홈 화면 앱에서는 전체 화면이 막혀 있어서 버튼을 숨김
     b.textContent = isFull() ? '전체 화면 끄기' : '전체 화면 ⤢';
   }
 
@@ -459,7 +462,7 @@
       checking: '화면 꺼짐 방지: 확인 중',
     }[awakeState];
     $('statusAwake').textContent = awakeText;
-    $('statusVersion').textContent = `앱 버전 ${APP_VERSION} · 전체 화면 기능 ${fullSupported() ? '있음' : '없음'}`;
+    $('statusVersion').textContent = `앱 버전 ${APP_VERSION}`;
     $('statusError').hidden = !lastError;
     $('statusError').textContent = lastError;
   }
@@ -554,7 +557,7 @@
 
     stage.addEventListener('click', () => {
       keepAwake();
-      if (localStorage.getItem(FULL_KEY) === '1' && !isFull()) enterFull(); // 전에 전체 화면을 켰으면 다시 켜기
+      if (!isHomeApp() && localStorage.getItem(FULL_KEY) === '1' && !isFull()) enterFull(); // 전에 전체 화면을 켰으면 다시 켜기
       if ($('overlay').hidden) showOverlay(); else hideOverlay();
     });
     $('btnFull').addEventListener('click', (e) => {
