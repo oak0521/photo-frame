@@ -2,18 +2,44 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>모두의 전자액자 — 주소가 바뀌었습니다</title>
 <link rel="canonical" href="https://modu-frame.github.io/">
-<meta http-equiv="refresh" content="0; url=https://modu-frame.github.io/">
 <script>
-  var page = location.pathname.split('/').pop();
-  location.replace('https://modu-frame.github.io/' + (page === 'help.html' ? 'help.html' : '') + location.hash);
+  // 홈 화면 아이콘으로 열었으면 넘기지 않아요. 다른 주소로 넘기면 주소 막대가 붙어 전체 화면이 안 돼요.
+  var app = navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; });
+  if (/[?&]app=1/.test(location.search)) app = true;
+  if (!app) {
+    var page = location.pathname.split('/').pop();
+    location.replace('https://modu-frame.github.io/' + (page === 'help.html' ? 'help.html' : '') + location.hash);
+  }
 </script>
-<style>body{font-family:-apple-system,sans-serif;padding:40px;line-height:1.7}a{color:#2448ff;font-weight:600}</style>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fff; color: #0e0e10; font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.7; word-break: keep-all; }
+  main { max-width: 520px; padding: 40px 28px; }
+  h1 { font-size: 30px; line-height: 1.35; letter-spacing: -0.03em; margin: 0 0 12px; }
+  p, li { font-size: 18px; color: #4b4d55; }
+  ol { padding-left: 24px; margin: 20px 0 28px; }
+  li { margin-bottom: 10px; }
+  b { color: #0e0e10; }
+  .addr { display: block; padding: 16px 18px; border-radius: 12px; background: #f4f5f7; color: #2448ff; font-weight: 700; font-size: 20px; user-select: all; -webkit-user-select: all; }
+  .small { font-size: 15px; }
+  .small a { color: #2448ff; }
+</style>
 </head>
 <body>
-<p>모두의 전자액자 주소가 바뀌었습니다.<br><a href="https://modu-frame.github.io/">modu-frame.github.io</a> 로 이동합니다.</p>
-<p>홈 화면에 추가해 두셨다면 새 주소로 다시 추가해 주세요.</p>
+<main>
+  <h1>액자 주소가 바뀌었습니다</h1>
+  <p>이 아이콘은 예전 주소입니다. 아래 순서로 한 번만 다시 추가하면 전체 화면으로 재생됩니다.</p>
+  <ol>
+    <li>홈 화면에서 <b>이 아이콘을 길게 눌러 삭제</b>합니다.</li>
+    <li><b>Safari</b>(갤럭시는 Chrome)를 열고 아래 주소로 들어갑니다.</li>
+    <li><b>홈 화면에 추가</b>한 뒤, <b>새 아이콘</b>으로 열어 폴더를 연결합니다.</li>
+  </ol>
+  <span class="addr">modu-frame.github.io</span>
+  <p class="small"><a href="https://modu-frame.github.io/">지금은 그냥 열기</a> (위에 주소 막대가 보일 수 있습니다)</p>
+</main>
+<noscript><meta http-equiv="refresh" content="0; url=https://modu-frame.github.io/"></noscript>
 </body>
 </html>
